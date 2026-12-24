@@ -340,8 +340,8 @@ unsafe fn show_tray_menu(hwnd: HWND) {
     let Ok(menu) = (unsafe { CreatePopupMenu() }) else {
         return;
     };
-    let show_lbl = to_wide("Show Anything");
-    let exit_lbl = to_wide("Exit");
+    let show_lbl = to_wide("打开 Anything");
+    let exit_lbl = to_wide("退出");
     unsafe {
         let _ = AppendMenuW(menu, MF_STRING, CMD_SHOW, PCWSTR(show_lbl.as_ptr()));
         let _ = AppendMenuW(menu, MF_SEPARATOR, 0, PCWSTR::null());

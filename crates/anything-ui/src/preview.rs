@@ -79,7 +79,7 @@ pub fn load_item_preview(full_path: &str, is_dir: bool) -> ItemPreview {
         return ItemPreview {
             full_path: full_path.to_string(),
             text_snippet: None,
-            note: Some("Cloud-only placeholder (skipped to avoid hydration download).".into()),
+            note: Some("文件仅保存在云端，下载后可预览。".into()),
             is_dir: false,
             child_count: None,
             loading: false,
@@ -90,7 +90,7 @@ pub fn load_item_preview(full_path: &str, is_dir: bool) -> ItemPreview {
         return ItemPreview {
             full_path: full_path.to_string(),
             text_snippet: None,
-            note: Some("File unreadable or inaccessible.".into()),
+            note: Some("无法访问该文件。".into()),
             is_dir: false,
             child_count: None,
             loading: false,
@@ -102,7 +102,7 @@ pub fn load_item_preview(full_path: &str, is_dir: bool) -> ItemPreview {
         return ItemPreview {
             full_path: full_path.to_string(),
             text_snippet: None,
-            note: Some("Failed to read file contents.".into()),
+            note: Some("读取文件内容失败。".into()),
             is_dir: false,
             child_count: None,
             loading: false,
@@ -114,7 +114,7 @@ pub fn load_item_preview(full_path: &str, is_dir: bool) -> ItemPreview {
         return ItemPreview {
             full_path: full_path.to_string(),
             text_snippet: None,
-            note: Some("Empty file (0 bytes).".into()),
+            note: Some("空文件".into()),
             is_dir: false,
             child_count: None,
             loading: false,
@@ -125,7 +125,7 @@ pub fn load_item_preview(full_path: &str, is_dir: bool) -> ItemPreview {
         return ItemPreview {
             full_path: full_path.to_string(),
             text_snippet: None,
-            note: Some("Binary file (text preview unavailable).".into()),
+            note: Some("二进制文件，暂无文本预览。".into()),
             is_dir: false,
             child_count: None,
             loading: false,
@@ -156,7 +156,7 @@ pub fn load_item_preview(full_path: &str, is_dir: bool) -> ItemPreview {
         Err(_) => ItemPreview {
             full_path: full_path.to_string(),
             text_snippet: None,
-            note: Some("Non-UTF-8 file (preview unavailable).".into()),
+            note: Some("预览仅支持 UTF-8 文本。".into()),
             is_dir: false,
             child_count: None,
             loading: false,
